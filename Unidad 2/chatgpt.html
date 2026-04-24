@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>API ChatGPT</title>
+</head>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0;
+}
+
+.contenedor{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+    width:320px;
+}
+
+h2{
+    margin-bottom:20px;
+    color:#333;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+    margin-bottom:15px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#667eea;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#667eea;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#5a67d8;
+}
+
+#resp{
+    margin-top:20px;
+    color:#444;
+    font-weight:bold;
+}
+</style>
+<body>
+
+<h2>Consulta a IA</h2>
+
+<input type="text" id="msg" placeholder="Escribe tu pregunta">
+<button onclick="enviarChat()">Consultar</button>
+
+<p id="resp"></p>
+
+<script>
+
+async function enviarChat() {
+
+    const prompt = document.getElementById("msg").value;
+    const resp = document.getElementById("resp");
+
+    resp.innerText = "Pensando...";
+
+    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            
+        },
+        body: JSON.stringify({
+            model: "gpt-4o-mini",
+            messages: [
+                { role: "user", content: prompt }
+            ]
+        })
+    });
+
+    const data = await response.json();
+
+    if (data.choices) {
+        resp.innerText = data.choices[0].message.content;
+    } else {
+        resp.innerText = "Error: " + JSON.stringify(data);
+    }
+
+}
+
+</script>
+
+<br>
+<a href="examen-unidad-2.html">Volver</a>
+
+</body>
+</html>

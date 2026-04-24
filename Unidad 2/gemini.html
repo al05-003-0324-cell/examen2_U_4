@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+</head>
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#1e293b,#0f172a);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0;
+    color:white;
+}
+
+.card{
+    background:#111827;
+    padding:30px;
+    border-radius:16px;
+    width:420px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+h3{
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+textarea{
+    width:100%;
+    height:120px;
+    border:none;
+    border-radius:10px;
+    padding:12px;
+    font-size:14px;
+    background:#1f2937;
+    color:white;
+    resize:none;
+    outline:none;
+    margin-bottom:15px;
+}
+
+textarea::placeholder{
+    color:#9ca3af;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-gemini{
+    background:#2563eb;
+    color:white;
+}
+
+.btn-gemini:hover{
+    background:#1d4ed8;
+}
+
+.response-card{
+    margin-top:20px;
+    background:#1f2937;
+    padding:15px;
+    border-radius:10px;
+    min-height:60px;
+    color:#e5e7eb;
+    font-size:14px;
+}
+
+</style>
+<body class="ia-content">
+    <h3>
+        <i class="fa-solid fa-wand-magic-sparkles" style="color:#2563eb"></i> 
+        Gemini 3 Preview
+    </h3>
+
+    <textarea id="prompt" placeholder="Escribe tu consulta tecnológica para continuar la charla..."></textarea>
+    
+    <button class="btn btn-gemini" onclick="callGemini()">
+        <i class="fa-solid fa-paper-plane"></i> Generar Respuesta
+    </button>
+
+    <div id="res" class="response-card">Esperando prompt...</div>
+
+    <script type="importmap"> 
+    { 
+        "imports": { 
+            "@google/generative-ai": "https://esm.run/@google/generative-ai" 
+        } 
+    } 
+    </script>
+
+    <script type="module">
+        import { GoogleGenerativeAI } from "@google/generative-ai";
+
+        // Configuración inicial de la API
+        const genAI = new GoogleGenerativeAI("AIzaSyACqA1eu42lZUqZWpyWfs85q8eMZFI9L6Q");
+        const model = genAI.getGenerativeModel({ model: "gemini-3-flash-preview" });
+
+        /**
+         * Inicializamos el objeto chat fuera de la función principal.
+         * Esto permite que la variable 'chat' persista en memoria y guarde
+         * el hilo de la conversación aunque limpiemos el HTML.
+         */
+        const chat = model.startChat({
+            history: [],
+            generationConfig: { 
+                maxOutputTokens: 1000 
+            }
+        });
+
+        window.callGemini = async () => {
+            const inputField = document.getElementById('prompt');
+            const outputDiv = document.getElementById('res');
+            const pregunta = inputField.value;
+
+            if (!pregunta) return;
+
+            // 1. Efecto visual de limpieza y carga
+            outputDiv.innerText = "Gemini está procesando tu consulta...";
+            inputField.value = ""; // Limpia el textarea para el siguiente mensaje
+
+            try {
+                /**
+                 * 2. Enviamos el mensaje a través del objeto 'chat'.
+                 * Esto hace que Gemini recuerde los mensajes anteriores.
+                 */
+                const result = await chat.sendMessage(pregunta);
+                const response = await result.response;
+                
+                // 3. Mostramos únicamente la respuesta más reciente
+                outputDiv.innerText = response.text();
+
+            } catch (e) {
+                outputDiv.innerText = "Error de conexión: " + e.message;
+                console.error("Error en Gemini:", e);
+            }
+        };
+    </script>
+</body>
+</html>

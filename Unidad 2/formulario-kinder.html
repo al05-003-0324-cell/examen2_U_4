@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Kinder</title>
+</head>
+<style>
+    div {
+        background-color: aliceblue;
+        border: none;
+        border-radius: 5px;
+        width: 350px;
+        height: 520px;
+    }
+
+    body {
+        background-color: aqua;
+    }
+</style>
+
+<body>
+    <center>
+        <div>
+            <h2>Registro de Kinder</h2>
+            <form method="post">
+                <table>
+                    Nombre del infante:
+                    <input type="text" required>
+                    <br><br>
+                    Edad:
+                    <input type="number" min="1" max="6" required>
+                    <br><br>
+                    Fecha de nacimiento:
+                    <input type="date" required>
+                    <br><br>
+                    Nombre del padre:
+                    <input type="text" required>
+                    <br><br>
+                    Nombre de la madre:
+                    <input type="text" required>
+                    <br><br>
+                    Domicilio:
+                    <input type="text" required>
+                    <br><br>
+                    Teléfono:
+                    <input type="tel" pattern="[0-9]{10}" required>
+                    <br><br>
+                    Celular:
+                    <input type="tel" pattern="[0-9]{10}" required>
+                    <br><br>
+                    Correo:
+                    <input type="email" required>
+                    <br><br>
+                    Municipio:
+                    <select required>
+                        <option value="">Seleccione</option>
+                        <option>Tepic</option>
+                        <option>Xalisco</option>
+                        <option>Bahía de Banderas</option>
+                        <option>Compostela</option>
+                        <option>Ixtlán del Río</option>
+                        <option>Santiago Ixcuintla</option>
+                        <option>Tuxpan</option>
+                        <option>Acaponeta</option>
+                        <option>Ruiz</option>
+                    </select>
+                    <br><br>
+                    <input type="submit" value="Registrar">
+                    <br><br>
+                </table>
+            </form>
+        </div>
+    </center>
+</body>
+
+</html>

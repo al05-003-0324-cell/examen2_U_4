@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,
+        td {
+            font-family: Verdana;
+            border: 3px solid black;
+            border-collapse: collapse;
+            color: blue;
+        }
+
+        td {
+            padding: 5px;
+            text-align: left;
+        }
+
+        h3 {
+            font-family: courier;
+            color: red;
+            font-size: 200%;
+        }
+
+        body {
+            background-color: powderblue;
+        }
+    </style>
+</head>
+
+<body>
+    <center>
+        <h3>Registra tus datos</h3>
+        <form method="post">
+            <table>
+                <tr>
+                    <td>Nombre:</td>
+                    <td><input type="text" name="nom" required="true" maxlength="40">
+                    </td>
+                </tr>
+                <tr>
+                    <td>edad:</td>
+                    <td><input type="number" name="eda" min="18" max="99" required="true"></td>
+                </tr>
+                <tr>
+                    <td>correo:</td>
+                    <td><input type="email" name="ema"></td>
+                </tr>
+                <tr>
+                    <td>contraseña</td>
+                    <td><input type="date" name="nac" required="true"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><input type="text"></td>
+                </tr>
+            </table>
+        </form>
+    </center>
+</body>
+
+</html>
